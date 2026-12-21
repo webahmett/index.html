@@ -16,7 +16,7 @@
  .holiday-big-tree:after{content:"✦  •  ✧  •  ✦";position:absolute;left:10%;right:0;bottom:9%;font-size:15px;letter-spacing:4px;color:#ffdf83;text-shadow:0 0 10px #ffdf83}
  @keyframes treeGlow{0%,100%{filter:drop-shadow(0 0 12px #e9c96b55)}50%{filter:drop-shadow(0 0 26px #e9c96bcc)}}
  @media(max-width:520px){.holiday-big-tree{right:2px;bottom:2vh;font-size:90px;opacity:.72}}
- .holiday-santa:after{content:"HO HO HO";position:absolute;right:42px;top:42px;white-space:nowrap;font-size:8px;font-weight:900;letter-spacing:1px;color:#ffe6a6;background:#9e263b;border:1px solid #f4d58a;border-radius:20px;padding:4px 7px;transform:rotate(-9deg)}
+ .holiday-santa:after{content:"JINGLE ALL THE WAY";position:absolute;right:42px;top:42px;white-space:nowrap;font-size:7px;font-weight:900;letter-spacing:.5px;color:#ffe6a6;background:#9e263b;border:1px solid #f4d58a;border-radius:20px;padding:4px 7px;transform:rotate(-9deg)}
  @keyframes santaFloat{0%,100%{translate:0 0;rotate:7deg}50%{translate:0 -6px;rotate:13deg}}
  .holiday-snow{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
  .holiday-flake{position:absolute;top:-35px;left:var(--x);font-size:var(--s);color:#d9f2ff;text-shadow:0 0 8px #8edcff99;opacity:0;animation:holidayFall var(--d) linear var(--delay) infinite}
