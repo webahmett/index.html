@@ -64,7 +64,7 @@
    const beat=.31;
    const playPhrase=()=>{
     let t=bellContext.currentTime+.1;
-    bellPhrase.forEach((note,i)=>{ringBell(note,t,note?.42:.08);t+=i===2||i===5||i===11||i===17||i===23?beat*1.45:beat});
+    bellPhrase.forEach((note,i)=>{ringBell(note,t,note ? .42 : .08);t+=i===2||i===5||i===11||i===17||i===23?beat*1.45:beat});
     return t-bellContext.currentTime;
    };
    const length=playPhrase();
