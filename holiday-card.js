@@ -9,6 +9,9 @@
  .holiday-corner.tl{top:12px;left:12px}.holiday-corner.tr{top:12px;right:12px;animation-delay:-1.2s}
  .holiday-corner.bl{bottom:12px;left:12px;font-size:clamp(23px,6vw,36px);animation-delay:-2s}
  .holiday-corner.br{bottom:12px;right:12px;font-size:clamp(23px,6vw,36px);animation-delay:-.6s}
+ .holiday-santa{position:absolute;z-index:6;right:17px;top:-25px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff8e8,#f4d58a);border:3px solid #b52d43;box-shadow:0 5px 18px #0005,0 0 18px #f4d58a66;font-size:37px;transform:rotate(9deg);animation:santaFloat 3s ease-in-out infinite}
+ .holiday-santa:after{content:"HO HO HO";position:absolute;right:42px;top:42px;white-space:nowrap;font-size:8px;font-weight:900;letter-spacing:1px;color:#ffe6a6;background:#9e263b;border:1px solid #f4d58a;border-radius:20px;padding:4px 7px;transform:rotate(-9deg)}
+ @keyframes santaFloat{0%,100%{translate:0 0;rotate:7deg}50%{translate:0 -6px;rotate:13deg}}
  .holiday-snow{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
  .holiday-flake{position:absolute;top:-35px;left:var(--x);font-size:var(--s);color:#d9f2ff;text-shadow:0 0 8px #8edcff99;opacity:0;animation:holidayFall var(--d) linear var(--delay) infinite}
  .card{position:relative;z-index:2;border-color:#e6c87988!important;box-shadow:0 25px 80px #0009,0 0 28px #e6c87920!important}
@@ -21,8 +24,9 @@
  @media(prefers-reduced-motion:reduce){.holiday-corner,.holiday-flake{animation:none!important}.holiday-flake{display:none}}
  `;
  const style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
- const deco=[["tl","🎄"],["tr","🎅"],["bl","🎅"],["br","🎄"]];
+ const deco=[["tl","🎄"],["bl","🎄"],["br","🎄"]];
  deco.forEach(([pos,emoji])=>{const el=document.createElement("span");el.className="holiday-corner "+pos;el.textContent=emoji;el.setAttribute("aria-hidden","true");document.body.appendChild(el)});
+ const santa=document.createElement("span");santa.className="holiday-santa";santa.textContent="🎅";santa.setAttribute("aria-hidden","true");document.querySelector(".card")?.appendChild(santa);
  const layer=document.createElement("div");layer.className="holiday-snow";layer.setAttribute("aria-hidden","true");
  for(let i=0;i<24;i++){const f=document.createElement("span");f.className="holiday-flake";f.textContent=i%3===0?"✧":"❄";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--s",10+Math.random()*13+"px");f.style.setProperty("--d",9+Math.random()*12+"s");f.style.setProperty("--delay",-Math.random()*20+"s");f.style.setProperty("--drift",-35+Math.random()*70+"px");layer.appendChild(f)}
  document.body.appendChild(layer);
