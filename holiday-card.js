@@ -38,4 +38,40 @@
  const layer=document.createElement("div");layer.className="holiday-snow";layer.setAttribute("aria-hidden","true");
  for(let i=0;i<24;i++){const f=document.createElement("span");f.className="holiday-flake";f.textContent=i%3===0?"✧":"❄";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--s",10+Math.random()*13+"px");f.style.setProperty("--d",9+Math.random()*12+"s");f.style.setProperty("--delay",-Math.random()*20+"s");f.style.setProperty("--drift",-35+Math.random()*70+"px");layer.appendChild(f)}
  document.body.appendChild(layer);
+
+ // Original synthesized public-domain "Jingle Bells" motif; starts after the visitor's first interaction.
+ let bellStarted=false, bellContext=null, bellTimer=null;
+ const bellPhrase=[659.25,659.25,659.25,659.25,659.25,659.25,659.25,783.99,523.25,587.33,659.25,0,
+  698.46,698.46,698.46,698.46,698.46,659.25,659.25,659.25,659.25,587.33,587.33,659.25,587.33,783.99];
+ function ringBell(freq,when,duration){
+  if(!freq)return;
+  const osc=bellContext.createOscillator(), gain=bellContext.createGain();
+  const overtone=bellContext.createOscillator(), og=bellContext.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(freq,when);
+  overtone.type="sine";overtone.frequency.setValueAtTime(freq*2.01,when);
+  gain.gain.setValueAtTime(0.0001,when);gain.gain.exponentialRampToValueAtTime(0.045,when+.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+  og.gain.setValueAtTime(0.0001,when);og.gain.exponentialRampToValueAtTime(0.009,when+.012);
+  og.gain.exponentialRampToValueAtTime(0.0001,when+duration*.7);
+  osc.connect(gain).connect(bellContext.destination);overtone.connect(og).connect(bellContext.destination);
+  osc.start(when);overtone.start(when);osc.stop(when+duration+.03);overtone.stop(when+duration+.03);
+ }
+ function startHolidayBells(){
+  if(bellStarted)return;bellStarted=true;
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   bellContext=new AC();bellContext.resume();
+   const beat=.31;
+   const playPhrase=()=>{
+    let t=bellContext.currentTime+.1;
+    bellPhrase.forEach((note,i)=>{ringBell(note,t,note?.42:.08);t+=i===2||i===5||i===11||i===17||i===23?beat*1.45:beat});
+    return t-bellContext.currentTime;
+   };
+   const length=playPhrase();
+   bellTimer=window.setInterval(()=>{if(bellContext&&bellContext.state==="running")playPhrase()},Math.max(7000,length*1000+900));
+  }catch(e){/* Audio is optional if the browser blocks Web Audio. */}
+ }
+ window.addEventListener("pointerdown",startHolidayBells,{once:true,passive:true});
+ window.addEventListener("keydown",startHolidayBells,{once:true});
+
 })();
