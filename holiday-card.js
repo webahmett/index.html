@@ -24,6 +24,8 @@
  .avatar{background:linear-gradient(145deg,#0a84da,#b62d48)!important;box-shadow:0 0 28px #19bfff66,0 0 22px #e6c87944!important}
  .btn{background:linear-gradient(110deg,#0a84da,#126cb0 55%,#9b263c)!important;border-color:#e6c879!important;box-shadow:0 5px 18px #087ac544,0 0 12px #e6c87922!important}
  .tag{color:#f4d98e!important}
+ .holiday-message{display:inline-block;margin-top:10px;padding:10px 13px;border:1px solid #e6c879;border-radius:14px;background:linear-gradient(120deg,#8d2038dd,#0b4778ee,#8d2038dd);color:#fff4c9;font-weight:800;text-shadow:0 0 10px #ffd978;box-shadow:0 0 18px #e6c87933;animation:holidayGreeting 3s ease-in-out infinite}
+ @keyframes holidayGreeting{0%,100%{box-shadow:0 0 10px #e6c87933}50%{box-shadow:0 0 22px #e6c87999}}
  @keyframes holidayFall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.8}100%{transform:translate3d(var(--drift),105vh,0) rotate(320deg);opacity:0}}
  @keyframes holidayBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
  @media(max-width:520px){.holiday-corner.tl{top:5px;left:5px}.holiday-corner.bl{bottom:5px;left:5px}.holiday-corner{font-size:25px}.holiday-big-tree{right:-5px;bottom:4vh;font-size:108px;opacity:.9}}
