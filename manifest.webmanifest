@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Ahmet – Bağlantı",
+  "short_name": "Ahmet",
+  "description": "Ahmet ile iletişim kur ve bağlantıda kal.",
+  "lang": "tr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061126",
+  "theme_color": "#061126",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
