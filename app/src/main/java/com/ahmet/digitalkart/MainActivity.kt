@@ -1,6 +1,7 @@
 package com.ahmet.digitalkart
 
 import android.app.Activity
+import android.animation.ObjectAnimator
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.content.Intent
@@ -62,6 +63,37 @@ class MainActivity : Activity() {
         }
         root.addView(brandMark, centeredParams(86, 86))
 
+        // Temporary New Year decorations, matching the website theme.
+        val holidayBanner = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = rounded(Color.argb(225, 92, 28, 49), dp(22), Color.rgb(230, 200, 121))
+            elevation = dp(8).toFloat()
+        }
+        val snowLeft = label("❄  ✨", 23f, Color.rgb(220, 244, 255), true)
+        val tree = label("🎄", 62f, Color.WHITE, true)
+        val santa = label("🎅", 45f, Color.WHITE, true)
+        holidayBanner.addView(snowLeft, LinearLayout.LayoutParams(0, dp(72), 1f))
+        holidayBanner.addView(tree, LinearLayout.LayoutParams(0, dp(72), 1.2f))
+        holidayBanner.addView(santa, LinearLayout.LayoutParams(0, dp(72), 1f))
+        root.addView(holidayBanner, LinearLayout.LayoutParams(-1, -2).apply {
+            topMargin = dp(16)
+            bottomMargin = dp(12)
+        })
+        ObjectAnimator.ofFloat(tree, "rotation", -4f, 4f).apply {
+            duration = 2600
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+            start()
+        }
+        ObjectAnimator.ofFloat(santa, "translationY", 0f, -dp(5).toFloat()).apply {
+            duration = 1800
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+            start()
+        }
+
         root.addView(label("AHMET TAHA", 29f, Color.WHITE, true).apply {
             setPadding(0, dp(16), 0, dp(3))
             letterSpacing = 0.08f
@@ -70,7 +102,10 @@ class MainActivity : Activity() {
             letterSpacing = 0.22f
         })
         root.addView(label("Tek dokunuşla bağlantı kur.", 15f, Color.rgb(205, 222, 244), false).apply {
-            setPadding(0, dp(12), 0, dp(22))
+            setPadding(0, dp(12), 0, dp(7))
+        })
+        root.addView(label("Bu yılın hediyesi benden: bol kahkaha ve güzel bir tanışma! 🎁", 13f, Color.rgb(255, 226, 164), true).apply {
+            setPadding(dp(8), dp(5), dp(8), dp(20))
         })
 
         val card = LinearLayout(this).apply {
